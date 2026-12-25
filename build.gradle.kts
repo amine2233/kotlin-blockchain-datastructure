@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.serialization)
     `java-library`
 }
 
@@ -18,6 +19,11 @@ kotlin {
 }
 
 dependencies {
+    // Exposed as `api` so backend consumers (e.g. a Ktor server module) get the same
+    // kotlinx.serialization runtime needed to serialize these models, such as through
+    // Ktor's ContentNegotiation(json()) plugin.
+    api(libs.kotlinx.serialization.json)
+
     testImplementation(kotlin("test"))
     testImplementation(libs.junit.jupiter)
     testRuntimeOnly(libs.junit.platform.launcher)

@@ -1,23 +1,25 @@
 package io.github.amine2233.blockchain.model
 
 import io.github.amine2233.blockchain.crypto.HashUtils
+import io.github.amine2233.blockchain.serialization.InstantIsoSerializer
+import kotlinx.serialization.Serializable
 import java.time.Instant
 
+@Serializable
 data class Block(
     val index: Long,
+    @Serializable(with = InstantIsoSerializer::class)
     val timestamp: Instant,
     val transactions: List<Transaction>,
     val previousHash: String,
     val nonce: Long,
     val hash: String,
 ) {
-
     fun isHashValid(): Boolean = hash == computeHash(index, timestamp, transactions, previousHash, nonce)
 
     fun meetsDifficulty(difficulty: Int): Boolean = hash.hasLeadingZeros(difficulty)
 
     companion object {
-
         const val GENESIS_PREVIOUS_HASH = "0"
 
         fun genesis(): Block {
