@@ -1,0 +1,28 @@
+[tools]
+java = "temurin-21"
+gradle = "9.9.4"
+kotlin = "2.5.0"
+
+[env]
+_.path = ["./gradle/bin"]
+GRADLE_OPTS = "-Dorg.gradle.daemon=true"
+
+[tasks.build]
+description = "Compile and build the project"
+run = "gradle build"
+
+[tasks.test]
+description = "Run the test suite"
+run = "gradle test"
+
+[tasks.check]
+description = "Run all verification tasks (tests + checks)"
+run = "gradle check"
+
+[tasks.clean]
+description = "Clean build outputs"
+run = "gradle clean"
+
+[tasks.wrapper]
+description = "(Re)generate the Gradle wrapper pinned to the mise-managed Gradle version"
+run = "gradle wrapper --gradle-version 9.9.4"
