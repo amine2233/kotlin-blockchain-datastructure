@@ -8,7 +8,6 @@ import org.junit.jupiter.api.Test
 import java.math.BigDecimal
 
 class BlockchainTest {
-
     @Test
     fun `new blockchain starts with only the genesis block`() {
         val blockchain = Blockchain(difficulty = 1)

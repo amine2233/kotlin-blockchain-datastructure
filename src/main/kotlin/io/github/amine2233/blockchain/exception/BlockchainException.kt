@@ -1,7 +1,8 @@
 package io.github.amine2233.blockchain.exception
 
-sealed class BlockchainException(message: String) : Exception(message) {
-
+sealed class BlockchainException(
+    message: String,
+) : Exception(message) {
     class InvalidGenesisBlock(
         message: String = "Genesis block is invalid",
     ) : BlockchainException(message)
